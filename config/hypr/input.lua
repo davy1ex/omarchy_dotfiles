@@ -35,13 +35,22 @@ hl.config({
       -- Control the speed of your scrolling.
       scroll_factor = 0.4,
 
-      -- Enable the touchpad while typing.
-      disable_while_typing = false,
-
-      -- Left-click-and-drag with three fingers.
-      drag_3fg = 1,
+      -- Ignore accidental touchpad input while typing.
+      disable_while_typing = true,
     },
   },
+})
+
+-- Keep tiny movements very slow, then ramp up strongly for fast touchpad movement.
+hl.device({
+  name = "ELAN067F:00 04F3:3209 Touchpad",
+  accel_profile = "custom 1.0 0.000 0.030 0.060 0.100 0.200 0.450 1.000 2.000 3.800 6.600 10.500 15.000 20.000",
+})
+
+-- Speed up TrackPoint scrolling without changing the mouse or touchpad.
+hl.device({
+  name = "TPPS/2 Elan TrackPoint",
+  scroll_factor = 2.0,
 })
 
 -- App-specific touchpad scroll speeds.
@@ -50,7 +59,10 @@ hl.config({
 
 -- Enable touchpad gestures for changing workspaces.
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Gestures/
--- hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+-- Replace Omarchy's release-to-switch gestures with Hyprland's 1:1 workspace swipe.
+hl.gesture({ fingers = 3, direction = "left", action = "unset" })
+hl.gesture({ fingers = 3, direction = "right", action = "unset" })
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 -- Enable touchpad gestures for moving focus (helpful on scrolling layout).
 -- hl.gesture({ fingers = 3, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ direction = "l" })) end })

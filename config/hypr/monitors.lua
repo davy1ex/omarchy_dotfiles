@@ -1,3 +1,6 @@
+-- hyprmoncfg owns monitor profiles; skip Omarchy's saved monitor-panel settings.
+omarchy_monitor_panel_settings = false
+
 -- BEGIN hyprmoncfg wake settings
 -- Shared with Omarchy while hyprmoncfg manages displays.
 hl.monitor({ output = "eDP-1", mode = "preferred", position = "1724x1080", scale = 1.25 })
