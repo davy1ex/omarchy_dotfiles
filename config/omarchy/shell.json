@@ -1,19 +1,13 @@
 {
-  "version": 1,
-  "idle": {
-    "screensaver": 0,
-    "lock": 300
-  },
   "bar": {
-    "position": "top",
     "background": "opaque",
     "layout": {
-      "left": [
+      "center": [
         {
-          "id": "omarchy.menu"
-        },
-        {
-          "id": "tornikegomareli.spaces"
+          "format": "dddd HH:mm",
+          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
+          "verticalFormat": "HH\n—\nmm"
         }
       ],
       "centerBegin": [
@@ -21,17 +15,8 @@
           "id": "omarchy.indicators"
         }
       ],
-      "center": [
-        {
-          "id": "omarchy.clock",
-          "format": "dddd HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
-          "verticalFormat": "HH\n—\nmm"
-        }
-      ],
       "centerEnd": [
         {
-          "id": "omarchy.elsewhen",
           "cities": [
             {
               "name": "Moscow",
@@ -53,7 +38,8 @@
               "name": "London",
               "zone": "Europe/London"
             }
-          ]
+          ],
+          "id": "omarchy.elsewhen"
         },
         {
           "id": "omarchy.weather"
@@ -62,22 +48,31 @@
           "id": "omarchy.system-update"
         }
       ],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "tornikegomareli.spaces",
+          "previews": false
+        }
+      ],
       "right": [
         {
           "id": "omarchy.tray"
         },
         {
-          "id": "crmne.omastats",
-          "modules": "cpu,memory",
-          "style": "both",
-          "cpuStyle": "both",
-          "memoryStyle": "both",
           "barLabels": "icon",
-          "refreshSeconds": 1,
+          "cpuStyle": "both",
           "historySeconds": 30,
+          "id": "crmne.omastats",
+          "memoryStyle": "both",
+          "modules": "cpu,memory",
           "publicIp": false,
-          "tabs": "cpu,memory",
-          "showProcesses": false
+          "refreshSeconds": 1,
+          "showProcesses": false,
+          "style": "both",
+          "tabs": "cpu,memory"
         },
         {
           "id": "crmne.hyprmoncfg"
@@ -112,19 +107,23 @@
         }
       ],
       "tray": []
-    }
+    },
+    "position": "top"
   },
   "dock": {
-    "position": "bottom",
+    "background": "glassy",
     "pinned": [
+      "folio",
       "org.gnome.Nautilus",
-      "chromium",
-      "foot",
-      "omacalc",
-      "omawrite",
-      "X",
-      "YouTube"
-    ]
+      "chromium"
+    ],
+    "position": "left",
+    "visibility": "hidden"
   },
-  "plugins": []
+  "idle": {
+    "lock": 300,
+    "screensaver": 0
+  },
+  "plugins": [],
+  "version": 1
 }
