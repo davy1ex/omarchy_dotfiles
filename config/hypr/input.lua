@@ -41,16 +41,18 @@ hl.config({
   },
 })
 
--- ELAN exposes separate Touchpad and Mouse nodes; keep both on the same curve.
-local elan_accel_profile = "custom 1.0 0.000 0.030 0.060 0.100 0.200 0.450 1.000 2.000 3.800 6.600 10.500 15.000 20.000"
-hl.device({
-  name = "ELAN067F:00 04F3:3209 Touchpad",
-  accel_profile = elan_accel_profile,
-})
-hl.device({
-  name = "ELAN067F:00 04F3:3209 Mouse",
-  accel_profile = elan_accel_profile,
-})
+-- ELAN exposes separate Touchpad and Mouse nodes. Keep libinput's adaptive
+-- curve on both and reduce sensitivity per-device so slow movements stay precise.
+for _, elan_device in ipairs({
+  "elan067f:00-04f3:3209-touchpad",
+  "elan067f:00-04f3:3209-mouse",
+}) do
+  hl.device({
+    name = elan_device,
+    accel_profile = "adaptive",
+    sensitivity = -0.1,
+  })
+end
 
 -- Speed up TrackPoint scrolling without changing the mouse or touchpad.
 hl.device({
