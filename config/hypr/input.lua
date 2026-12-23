@@ -41,10 +41,15 @@ hl.config({
   },
 })
 
--- Keep tiny movements very slow, then ramp up strongly for fast touchpad movement.
+-- ELAN exposes separate Touchpad and Mouse nodes; keep both on the same curve.
+local elan_accel_profile = "custom 1.0 0.000 0.030 0.060 0.100 0.200 0.450 1.000 2.000 3.800 6.600 10.500 15.000 20.000"
 hl.device({
   name = "ELAN067F:00 04F3:3209 Touchpad",
-  accel_profile = "custom 1.0 0.000 0.030 0.060 0.100 0.200 0.450 1.000 2.000 3.800 6.600 10.500 15.000 20.000",
+  accel_profile = elan_accel_profile,
+})
+hl.device({
+  name = "ELAN067F:00 04F3:3209 Mouse",
+  accel_profile = elan_accel_profile,
 })
 
 -- Speed up TrackPoint scrolling without changing the mouse or touchpad.
@@ -60,9 +65,19 @@ hl.device({
 -- Enable touchpad gestures for changing workspaces.
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Gestures/
 -- Replace Omarchy's release-to-switch gestures with Hyprland's 1:1 workspace swipe.
-hl.gesture({ fingers = 3, direction = "left", action = "unset" })
-hl.gesture({ fingers = 3, direction = "right", action = "unset" })
-hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+-- Omaniri replaces Omarchy's complete gesture set while its toggle is on.
+-- Keep this personal workspace swipe when Omaniri is off, and leave the
+-- original Omarchy gestures registered for Omaniri to replace when enabled.
+local state_home = os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")
+local omaniri_toggle = io.open(state_home .. "/omarchy/toggles/hypr/omaniri.lua", "r")
+local omaniri_enabled = omaniri_toggle ~= nil
+if omaniri_toggle then omaniri_toggle:close() end
+
+if not omaniri_enabled then
+  hl.gesture({ fingers = 3, direction = "left", action = "unset" })
+  hl.gesture({ fingers = 3, direction = "right", action = "unset" })
+  hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
+end
 
 -- Enable touchpad gestures for moving focus (helpful on scrolling layout).
 -- hl.gesture({ fingers = 3, direction = "left", action = function() hl.dispatch(hl.dsp.focus({ direction = "l" })) end })
